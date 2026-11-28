@@ -328,19 +328,23 @@ function generateCollegePage(c) {
       <nav class="main-nav-menu">
         <a href="/#page-predictor" class="nav-menu-link active">
           <i class="bi bi-lightning-charge-fill"></i>
-          <span>Cutoff Predictor</span>
+          <span class="nav-text-desktop">Cutoff Predictor</span>
+          <span class="nav-text-mobile">Predictor</span>
         </a>
         <a href="/#page-mcq-practice" class="nav-menu-link">
           <i class="bi bi-journal-check text-gold"></i>
-          <span>PYQ Practice &amp; MCQs</span>
+          <span class="nav-text-desktop">PYQ Practice &amp; MCQs</span>
+          <span class="nav-text-mobile">MCQs</span>
         </a>
         <a href="/#page-medical-directory" class="nav-menu-link">
           <i class="bi bi-heart-pulse-fill"></i>
-          <span>Medical Colleges</span>
+          <span class="nav-text-desktop">Medical Colleges</span>
+          <span class="nav-text-mobile">Medical</span>
         </a>
         <a href="/#page-engineering-directory" class="nav-menu-link">
           <i class="bi bi-cpu-fill"></i>
-          <span>Engineering Colleges</span>
+          <span class="nav-text-desktop">Engineering Colleges</span>
+          <span class="nav-text-mobile">Engineering</span>
         </a>
       </nav>
 
@@ -557,15 +561,17 @@ for (const college of allTargetColleges) {
 
 console.log(`✅ Successfully generated ${generatedCount} programmatic cutoff pages in cutoffs/!`);
 
-// 4. UPDATE SITEMAP.XML WITH ALL NEW URLS
+// 4. UPDATE SITEMAP.XML WITH ALL NEW URLS (Idempotent)
 let sitemapContent = fs.readFileSync('public/sitemap.xml', 'utf8');
 
-// Check if URLs already exist, else append
-const sitemapUrlEntries = generatedUrls
-  .map(url => `  <url>\n    <loc>${url}</loc>\n    <lastmod>2026-11-16</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n  </url>`)
-  .join('\n');
+const newUrls = generatedUrls.filter(url => !sitemapContent.includes(`<loc>${url}</loc>`));
+if (newUrls.length > 0) {
+  const sitemapUrlEntries = newUrls
+    .map(url => `  <url>\n    <loc>${url}</loc>\n    <lastmod>2026-11-28</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n  </url>`)
+    .join('\n');
 
-sitemapContent = sitemapContent.replace('</urlset>', `${sitemapUrlEntries}\n</urlset>`);
-fs.writeFileSync('public/sitemap.xml', sitemapContent, 'utf8');
-console.log(`✅ Updated public/sitemap.xml with ${generatedUrls.length} new URLs!`);
+  sitemapContent = sitemapContent.replace('</urlset>', `${sitemapUrlEntries}\n</urlset>`);
+  fs.writeFileSync('public/sitemap.xml', sitemapContent, 'utf8');
+}
+console.log(`✅ Sitemap synced (${newUrls.length} newly added URLs).`);
 

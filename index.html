@@ -293,33 +293,11 @@
     <!-- ================================================================= -->
     <div id="page-predictor" class="app-page active">
       
-      <!-- SEO Hero Header with Exact Keywords & Social Share Actions -->
-      <section class="predictor-seo-hero">
-        <div class="seo-hero-badge">
-          <i class="bi bi-shield-check text-emerald"></i>
-          <span>Official JoSAA 2024 &amp; MCC 2024–2026 Verified Data • 100% Free</span>
-        </div>
-        <h1 class="predictor-seo-h1">
-          NEET Rank Predictor &amp; JEE College Predictor 2026
-        </h1>
-        <p class="predictor-seo-lead">
-          Calculate your All India Rank (AIR), explore admission cutoffs for <strong>AIIMS, 23 IITs, 31 NITs, IIITs &amp; State GMCs</strong>, or read our latest <a href="/neet-marks-vs-rank-2026.html" class="seo-link-bold"><i class="bi bi-graph-up-arrow"></i> NEET Marks vs Rank 2026 Chart</a>.
-        </p>
-
-        <!-- Social Share & Quick Intent Row -->
-        <div class="social-share-strip">
-          <span class="share-label"><i class="bi bi-share-fill"></i> Share with Friends:</span>
-          <a href="https://api.whatsapp.com/send?text=Check%20your%20NEET%20%26%20JEE%20Rank%2C%20Cutoffs%2C%20and%20Target%20Colleges%20for%20Free%20on%20NeetJeePredictor.in%3A%20https%3A%2F%2Fneetjeepredictor.in%2F" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp-btn" title="Share on WhatsApp">
-            <i class="bi bi-whatsapp"></i> WhatsApp
-          </a>
-          <a href="https://t.me/share/url?url=https%3A%2F%2Fneetjeepredictor.in%2F&text=Free%20NEET%20%26%20JEE%20Rank%20Predictor%202026%20-%20Check%20Cutoffs%20for%20AIIMS%2C%20IITs%20%26%20NITs" target="_blank" rel="noopener noreferrer" class="social-btn telegram-btn" title="Share on Telegram">
-            <i class="bi bi-telegram"></i> Telegram
-          </a>
-          <button type="button" class="social-btn copy-link-btn" onclick="navigator.clipboard.writeText('https://neetjeepredictor.in/'); alert('Link copied to clipboard! Share with your friends.')" title="Copy Website Link">
-            <i class="bi bi-link-45deg"></i> Copy Link
-          </button>
-        </div>
-      </section>
+      <!-- Compact Task-First Header (Keeps Predictor Above the Fold on Mobile) -->
+      <div class="predictor-compact-titlebar">
+        <h1 class="predictor-compact-h1">NEET Rank Predictor &amp; JEE College Predictor 2026</h1>
+        <span class="predictor-verified-pill"><i class="bi bi-shield-check"></i> JoSAA &amp; MCC Verified • 100% Free</span>
+      </div>
 
       <!-- Compact Top Control & Prediction Deck -->
       <section class="predictor-card compact-card" id="predictor-card">
@@ -350,12 +328,14 @@
         <div class="predictor-quick-strip">
           <button type="button" class="quick-pill-btn" id="quick-btn-marks-calc">
             <i class="bi bi-calculator-fill text-primary"></i>
-            <span><strong>Marks ⇄ Rank Converter:</strong> Calculate AIR from your raw score or percentile</span>
+            <span class="quick-text-desktop"><strong>Marks ⇄ Rank Converter:</strong> Calculate AIR from your raw score or percentile</span>
+            <span class="quick-text-mobile"><strong>Marks ⇄ Rank</strong></span>
             <i class="bi bi-chevron-right quick-arrow"></i>
           </button>
           <button type="button" class="quick-pill-btn" id="quick-btn-compare">
             <i class="bi bi-arrow-left-right text-emerald"></i>
-            <span><strong>Compare Colleges:</strong> Side-by-side fees, cutoffs & seat matrices</span>
+            <span class="quick-text-desktop"><strong>Compare Colleges:</strong> Side-by-side fees, cutoffs &amp; seat matrices</span>
+            <span class="quick-text-mobile"><strong>Compare</strong> Colleges</span>
             <i class="bi bi-chevron-right quick-arrow"></i>
           </button>
         </div>
@@ -570,6 +550,34 @@
         <div class="pagination-bar" id="pagination-bar">
           <div class="pagination-info" id="pagination-info">Showing 1 to 20 of 120 results</div>
           <div class="pagination-btns" id="pagination-btns"></div>
+        </div>
+      </section>
+
+      <!-- Moved Trust, Overview & Social Share Block (Below Predictor Results for Clean Mobile Access) -->
+      <section class="predictor-seo-hero predictor-seo-below">
+        <div class="seo-hero-badge">
+          <i class="bi bi-shield-check text-emerald"></i>
+          <span>Official JoSAA 2024 &amp; MCC 2024–2026 Verified Data • 100% Free</span>
+        </div>
+        <h2 class="predictor-seo-h1">
+          Explore Verified Cutoffs Across AIIMS, IITs, NITs &amp; State GMCs
+        </h2>
+        <p class="predictor-seo-lead">
+          Calculate your All India Rank (AIR), explore admission cutoffs for <strong>AIIMS, 23 IITs, 31 NITs, IIITs &amp; State GMCs</strong>, or read our latest <a href="/neet-marks-vs-rank-2026.html" class="seo-link-bold"><i class="bi bi-graph-up-arrow"></i> NEET Marks vs Rank 2026 Chart</a>.
+        </p>
+
+        <!-- Social Share & Quick Intent Row -->
+        <div class="social-share-strip">
+          <span class="share-label"><i class="bi bi-share-fill"></i> Share with Friends:</span>
+          <a href="https://api.whatsapp.com/send?text=Check%20your%20NEET%20%26%20JEE%20Rank%2C%20Cutoffs%2C%20and%20Target%20Colleges%20for%20Free%20on%20NeetJeePredictor.in%3A%20https%3A%2F%2Fneetjeepredictor.in%2F" target="_blank" rel="noopener noreferrer" class="social-btn whatsapp-btn" title="Share on WhatsApp">
+            <i class="bi bi-whatsapp"></i> WhatsApp
+          </a>
+          <a href="https://t.me/share/url?url=https%3A%2F%2Fneetjeepredictor.in%2F&text=Free%20NEET%20%26%20JEE%20Rank%20Predictor%202026%20-%20Check%20Cutoffs%20for%20AIIMS%2C%20IITs%20%26%20NITs" target="_blank" rel="noopener noreferrer" class="social-btn telegram-btn" title="Share on Telegram">
+            <i class="bi bi-telegram"></i> Telegram
+          </a>
+          <button type="button" class="social-btn copy-link-btn" onclick="navigator.clipboard.writeText('https://neetjeepredictor.in/'); const btn=this; const orig=btn.innerHTML; btn.innerHTML='<i class=\'bi bi-check2-circle\'></i> Copied!'; setTimeout(()=>{btn.innerHTML=orig;}, 2000);" title="Copy Website Link">
+            <i class="bi bi-link-45deg"></i> Copy Link
+          </button>
         </div>
       </section>
     </div>
