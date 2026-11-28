@@ -3069,20 +3069,27 @@ h1, h2, h3, h4, .brand-name, .tab-title {
     justify-content: center;
   }
 
-  /* Prevent iOS zoom & improve touch target sizes on form inputs */
-  .predictor-form input,
-  .predictor-form select,
+  /* Touch target sizing on directory & modal inputs */
   .dir-filter-inputs input,
   .dir-filter-inputs select {
-    min-height: 44px;
-    font-size: 15px;
+    min-height: 42px;
+    font-size: 14px;
   }
 
-  /* Exam Tabs Bar */
+  /* Compact Predictor Card & Exam Tabs Bar */
+  .compact-card {
+    padding: 12px 12px;
+    margin-top: 8px;
+  }
   .exam-compact-bar {
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
+    gap: 6px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+  }
+  .exam-bar-lbl {
+    font-size: 12px;
   }
   .compact-tabs {
     width: 100%;
@@ -3091,46 +3098,76 @@ h1, h2, h3, h4, .brand-name, .tab-title {
     gap: 6px;
   }
   .compact-tabs .exam-tab {
-    padding: 9px 6px;
-    font-size: 12px;
+    padding: 7px 6px;
+    font-size: 11.5px;
     text-align: center;
-    min-height: 40px;
+    min-height: 36px;
+    gap: 5px;
   }
 
-  /* Predictor Input Form: Strictly Stacked One Below Other */
+  /* Predictor Input Form: Ultra-Compact 2-Column Mobile Grid (Cuts Height by >55%) */
   .form-compact-grid {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 8px 8px;
     width: 100%;
+    margin-top: 8px;
   }
-  .form-compact-grid .form-group,
-  .form-compact-grid #group-rank-input,
-  .form-compact-grid #group-home-state,
-  .form-compact-grid #group-quota-preference,
-  .form-compact-grid #group-course-filter,
-  .form-compact-grid #group-type-filter {
+  .form-compact-grid .form-group {
     flex: none !important;
     width: 100% !important;
+    min-width: 0;
+  }
+  .form-compact-grid #group-rank-input {
+    grid-column: 1 / -1;
+  }
+  .form-compact-grid #group-rank-input .helper-text {
+    display: none;
+  }
+  .form-label-row {
+    margin-bottom: 3px;
+    min-height: 18px;
+  }
+  .form-label-row label {
+    font-size: 11px;
+  }
+  .compact-card .input-wrapper input,
+  .compact-card .input-wrapper select {
+    height: 38px;
+    min-height: 38px;
+    font-size: 13px;
+    padding: 6px 24px 6px 28px;
+  }
+  .compact-card .input-icon {
+    left: 9px;
+    font-size: 12.5px;
   }
   .form-compact-grid .btn-col {
+    grid-column: 1 / -1;
     width: 100%;
-    margin-top: 4px;
+    margin-top: 2px;
+  }
+  .form-compact-grid .btn-col .form-label-row {
+    display: none;
   }
   .form-compact-grid .btn-predict.compact-btn {
     width: 100%;
     justify-content: center;
-    padding: 12px;
-    height: 44px;
-    font-size: 15px;
+    padding: 8px 12px;
+    height: 40px;
+    font-size: 14px;
   }
 
   /* Compact Stats Bar */
+  .compact-results {
+    margin-top: 14px;
+  }
   .compact-stats-bar {
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
+    gap: 8px;
+    padding: 10px;
   }
   .compact-chips-row {
     display: grid;
@@ -3153,7 +3190,8 @@ h1, h2, h3, h4, .brand-name, .tab-title {
   .table-controls-bar {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: 8px;
+    padding: 10px;
   }
   .search-box {
     width: 100%;
@@ -3176,24 +3214,115 @@ h1, h2, h3, h4, .brand-name, .tab-title {
   }
   .sort-dropdown-wrap select {
     flex: 1;
+    min-height: 36px;
+    font-size: 12.5px;
   }
 
-  /* Results Table & Cards */
+  /* Results Table -> Zero-Swipe Mobile College Cards */
   .results-table-wrapper {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    border-radius: var(--radius-sm);
+    overflow-x: visible;
+    border: none;
+    background: transparent;
+    box-shadow: none;
   }
-  .results-table th, .results-table td {
-    padding: 10px 12px;
+  .results-table,
+  .results-table tbody {
+    display: block;
+    width: 100%;
+  }
+  .results-table thead {
+    display: none;
+  }
+  .results-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 8px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px 12px;
+    margin-bottom: 12px;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .results-table tbody tr td {
+    display: block;
+    width: 100% !important;
+    padding: 0 !important;
+    border: none !important;
+    text-align: left !important;
     font-size: 12px;
   }
-  .inst-name {
+  .results-table tbody tr td[colspan] {
+    grid-column: 1 / -1 !important;
+    padding: 20px 10px !important;
+    text-align: center !important;
+  }
+  /* Cell 1: Institute Header */
+  .results-table tbody tr td:nth-child(1) {
+    grid-column: 1 / -1;
+    padding-right: 44px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px dashed #e2e8f0 !important;
+  }
+  .inst-name-logo-wrap.cd-interactive {
+    padding: 0;
+  }
+  .cd-quick-link-hint {
+    display: none !important;
+  }
+  /* Cell 6: Bookmark Button pinned Top-Right */
+  .results-table tbody tr td:nth-child(6) {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: auto !important;
+  }
+  /* Cell 2: Course & Fees */
+  .results-table tbody tr td:nth-child(2) {
+    grid-column: 1 / 2;
+  }
+  .course-title {
     font-size: 13px;
+    line-height: 1.3;
+  }
+  /* Cell 3: Quota & Pool */
+  .results-table tbody tr td:nth-child(3) {
+    grid-column: 2 / 3;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+  }
+  .results-table tbody tr td:nth-child(3) .quota-badge-wrap {
+    align-items: flex-end;
+    text-align: right;
+  }
+  /* Cell 4: 2025 Cutoff AIR + Buttons */
+  .results-table tbody tr td:nth-child(4) {
+    grid-column: 1 / 2;
+    padding-top: 8px !important;
+    border-top: 1px solid #f1f5f9 !important;
+  }
+  /* Cell 5: Probability Badge + Bar */
+  .results-table tbody tr td:nth-child(5) {
+    grid-column: 2 / 3;
+    padding-top: 8px !important;
+    border-top: 1px solid #f1f5f9 !important;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .results-table tbody tr td:nth-child(5) .chance-cell {
+    align-items: flex-end;
+    width: 100%;
+  }
+  .inst-name {
+    font-size: 13.5px;
   }
   .inst-logo-badge {
     width: 36px;
     height: 36px;
+    flex-shrink: 0;
   }
 
   /* Directories */
