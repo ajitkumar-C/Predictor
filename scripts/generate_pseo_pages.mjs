@@ -568,3 +568,4 @@ const sitemapUrlEntries = generatedUrls
 sitemapContent = sitemapContent.replace('</urlset>', `${sitemapUrlEntries}\n</urlset>`);
 fs.writeFileSync('public/sitemap.xml', sitemapContent, 'utf8');
 console.log(`✅ Updated public/sitemap.xml with ${generatedUrls.length} new URLs!`);
+
