@@ -85,23 +85,64 @@ const engineeringNITs = nitNames.map(name => {
   };
 });
 
-// C) 53 Top Medical Colleges from medDir (all AIIMS + top GMCs)
+// Helper: Estimate safe NEET UG Marks out of 720 from All India Rank
+function estimateNeetMarks(rank) {
+  if (rank <= 80) return '710 – 715+';
+  if (rank <= 600) return '695 – 705';
+  if (rank <= 1500) return '685 – 695';
+  if (rank <= 3000) return '675 – 685';
+  if (rank <= 5500) return '665 – 675';
+  if (rank <= 10000) return '650 – 665';
+  if (rank <= 18000) return '635 – 650';
+  if (rank <= 32000) return '610 – 630';
+  if (rank <= 50000) return '585 – 610';
+  return '550 – 585';
+}
+
+// C) All AIIMS + Top Government Medical Colleges from medDir
 const sortedMedDir = [...medDir].sort((a,b) => (a.cutoffRankGen || 999999) - (b.cutoffRankGen || 999999));
-const targetMedColleges = sortedMedDir.slice(0, 53).map(med => {
+const allAiimsEntries = sortedMedDir.filter(m => /aiims/i.test(m.name));
+const nonAiimsTopMed = sortedMedDir.filter(m => !/aiims/i.test(m.name)).slice(0, 35);
+const combinedMedList = [...allAiimsEntries, ...nonAiimsTopMed];
+
+// Add AIIMS Madurai if not already present in medDir
+if (!combinedMedList.some(m => /madurai/i.test(m.name))) {
+  combinedMedList.push({
+    id: 'MED-AIIMS-MADURAI',
+    name: 'AIIMS Madurai',
+    short: 'AIIMS Madurai',
+    type: 'AIIMS',
+    city: 'Madurai',
+    state: 'Tamil Nadu',
+    nirf2024: 'Emerging AIIMS',
+    annualFees: '₹5,856 total',
+    mbbsSeats: 50,
+    hospitalBeds: 750,
+    cutoffRankGen: 5600,
+    website: 'https://aiimsmadurai.edu.in',
+    highlights: 'All India Institute of Medical Sciences, Madurai under 100% All India Quota (MCC counseling).'
+  });
+}
+
+const targetMedColleges = combinedMedList.map(med => {
+  const isJammu = /aiims jammu/i.test(med.name);
+  const displayName = isJammu ? 'AIIMS Vijaypur (Jammu)' : med.name;
+  const displayShort = isJammu ? 'AIIMS Vijaypur (Jammu)' : (med.short || med.name);
+  const slug = isJammu ? 'aiims-vijaypur-cutoff-2026' : (slugify(med.short || med.name) + '-cutoff-2026');
   const neetEntries = neetUg.filter(e => e.institute.includes(med.short) || med.name.includes(e.institute));
   return {
     exam: 'NEET-UG',
     type: med.type || 'Govt Medical College',
-    name: med.name,
-    short: med.short || med.name,
-    slug: slugify(med.short || med.name) + '-cutoff-2026',
-    city: med.city,
+    name: displayName,
+    short: displayShort,
+    slug,
+    city: isJammu ? 'Vijaypur (Jammu)' : med.city,
     state: med.state,
     nirf: med.nirf2024 || 'Top 50',
-    fees: med.annualFees || '₹5,856 total',
+    fees: isJammu ? '₹5,856 total' : (med.annualFees || '₹5,856 total'),
     seats: med.mbbsSeats || 150,
     hospitalBeds: med.hospitalBeds || 1200,
-    cutoffRankGen: med.cutoffRankGen || 1500,
+    cutoffRankGen: isJammu ? 4800 : (med.cutoffRankGen || 1500),
     website: med.website || 'https://neetjeepredictor.in/',
     highlights: med.highlights || 'Premier medical college accredited by National Medical Commission (NMC).',
     entries: neetEntries
@@ -114,9 +155,18 @@ console.log(`Generated list of ${allTargetColleges.length} powerhouse institutio
 // 2. HTML GENERATOR FUNCTION
 function generateCollegePage(c) {
   const isMed = c.exam === 'NEET-UG';
-  const pageTitle = `${c.name} Cutoff 2026: Closing Ranks, Category Cutoffs & Fees | NeetJeePredictor`;
-  const canonicalUrl = `https://neetjeepredictor.in/cutoffs/${c.slug}.html`;
-  const metaDesc = `Explore ${c.name} expected cutoff 2026 for ${isMed ? 'MBBS' : 'B.Tech'}. Check category-wise closing ranks for General, OBC, EWS, SC, ST, fees, seat matrix, and admission prediction.`;
+  const pageTitle = isMed
+    ? `${c.name} Cutoff Marks & Closing Rank 2026–2027 (Gen, OBC, SC, ST) | NeetJeePredictor`
+    : `${c.name} Cutoff 2026: Closing Ranks, Category Cutoffs & Fees | NeetJeePredictor`;
+  const canonicalUrl = `https://neetjeepredictor.in/cutoffs/${c.slug}`;
+  const metaDesc = isMed
+    ? `Check ${c.name} expected cutoff marks & closing ranks for 2026 & 2027 MBBS admissions. Category-wise General, OBC, EWS, SC, ST cutoffs, safe NEET score, and fee structure.`
+    : `Explore ${c.name} expected cutoff 2026 for B.Tech. Check category-wise closing ranks for General, OBC, EWS, SC, ST, fees, seat matrix, and admission prediction.`;
+
+  // Select 6 peer colleges for internal link mesh
+  const peerCandidates = allTargetColleges.filter(p => p.slug !== c.slug && p.exam === c.exam);
+  const sameTypePeers = peerCandidates.filter(p => p.type === c.type);
+  const relatedPeers = (sameTypePeers.length >= 6 ? sameTypePeers : peerCandidates).slice(0, 6);
 
   // Build Cutoff Table Rows
   let cutoffTableRows = '';
@@ -135,6 +185,14 @@ function generateCollegePage(c) {
         <td style="padding: 12px 14px;">AIR ${ews.toLocaleString('en-IN')}</td>
         <td style="padding: 12px 14px;">AIR ${sc.toLocaleString('en-IN')}</td>
         <td style="padding: 12px 14px;">AIR ${st.toLocaleString('en-IN')}</td>
+      </tr>
+      <tr style="border-bottom: 1px solid #e2e8f0; background: #eff6ff;">
+        <td style="padding: 12px 14px; font-weight: 700; color: #1e40af;">Expected Safe Marks (2026–2027)</td>
+        <td style="padding: 12px 14px; font-weight: 700; color: #1e3a8a;">${estimateNeetMarks(gen)}</td>
+        <td style="padding: 12px 14px; font-weight: 600;">${estimateNeetMarks(obc)}</td>
+        <td style="padding: 12px 14px; font-weight: 600;">${estimateNeetMarks(ews)}</td>
+        <td style="padding: 12px 14px; font-weight: 600;">${estimateNeetMarks(sc)}</td>
+        <td style="padding: 12px 14px; font-weight: 600;">${estimateNeetMarks(st)}</td>
       </tr>
       <tr style="border-bottom: 1px solid #e2e8f0;">
         <td style="padding: 12px 14px; font-weight: 600;">MBBS (Round 2 Upgradation)</td>
@@ -199,7 +257,7 @@ function generateCollegePage(c) {
 
   <title>${pageTitle}</title>
   <meta name="description" content="${metaDesc}">
-  <meta name="keywords" content="${c.short} cutoff 2026, ${c.name} closing rank, ${c.short} fee structure, ${c.short} category cutoff, ${c.short} admission chances">
+  <meta name="keywords" content="${c.short} cutoff marks 2026, ${c.short} cutoff 2027, ${c.name} closing rank, ${c.short} sc obc category cutoff, ${c.short} fee structure, ${c.short} admission chances">
   <meta name="author" content="NeetJeePredictor.in">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${canonicalUrl}">
@@ -485,6 +543,21 @@ function generateCollegePage(c) {
         </div>
       </section>
 
+      <!-- Related Colleges & Cutoff Guides Internal Link Mesh -->
+      <section style="margin-bottom: 36px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px;">
+        <h2 style="font-size: 19px; font-weight: 800; color: #0f172a; margin: 0 0 12px 0;">
+          <i class="bi bi-diagram-3-fill text-primary"></i> Explore Similar College Cutoffs &amp; 2026 Guides
+        </h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 14px;">
+          ${relatedPeers.map(p => `<a href="/cutoffs/${p.slug}" style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; text-decoration:none; color:#0f172a; font-weight:600; font-size:13.5px;"><span>${p.short} Cutoff</span><i class="bi bi-chevron-right" style="color:#2563eb;"></i></a>`).join('\n          ')}
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid #f1f5f9;">
+          <a href="/aiims-mbbs-cutoff-2026" style="font-size:12.5px; font-weight:700; color:#166534; background:#f0fdf4; border:1px solid #bbf7d0; padding:6px 12px; border-radius:999px; text-decoration:none;">All 25 AIIMS Cutoffs 2026</a>
+          <a href="/neet-marks-vs-rank-2026" style="font-size:12.5px; font-weight:700; color:#1e40af; background:#eff6ff; border:1px solid #bfdbfe; padding:6px 12px; border-radius:999px; text-decoration:none;">NEET Marks vs Rank 2026</a>
+          <a href="/jee-main-marks-vs-percentile-2026" style="font-size:12.5px; font-weight:700; color:#7c2d12; background:#fff7ed; border:1px solid #fed7aa; padding:6px 12px; border-radius:999px; text-decoration:none;">JEE Marks vs Percentile 2026</a>
+        </div>
+      </section>
+
       <!-- Bottom Explore More Button -->
       <div style="text-align: center; background: #f8fafc; border: 2px dashed #93c5fd; padding: 26px 20px; border-radius: 14px; margin-bottom: 45px;">
         <h2 style="font-size: 20px; font-weight: 800; color: #0f172a; margin-bottom: 6px;">Compare ${c.short} with Other Colleges</h2>
@@ -521,9 +594,9 @@ function generateCollegePage(c) {
           <li><a href="/#page-predictor">JEE Main College Predictor</a></li>
           <li><a href="/#page-predictor">JEE Advanced IIT Predictor</a></li>
           <li><a href="/#page-predictor">NEET PG Specialty Predictor</a></li>
-          <li><a href="/neet-marks-vs-rank-2026.html">NEET Marks vs Rank 2026</a></li>
-          <li><a href="/jee-main-marks-vs-percentile-2026.html">JEE Marks vs Percentile 2026</a></li>
-          <li><a href="/aiims-mbbs-cutoff-2026.html">AIIMS MBBS Cutoff 2026</a></li>
+          <li><a href="/neet-marks-vs-rank-2026">NEET Marks vs Rank 2026</a></li>
+          <li><a href="/jee-main-marks-vs-percentile-2026">JEE Marks vs Percentile 2026</a></li>
+          <li><a href="/aiims-mbbs-cutoff-2026">AIIMS MBBS Cutoff 2026</a></li>
         </ul>
       </div>
 
@@ -533,9 +606,9 @@ function generateCollegePage(c) {
           <li><a href="/#page-medical-directory">Medical Colleges &amp; AIIMS</a></li>
           <li><a href="/#page-engineering-directory">Engineering Colleges &amp; IITs</a></li>
           <li><a href="/#page-mcq-practice">PYQ Practice &amp; CBT Mocks</a></li>
-          <li><a href="/contact-us.html">Contact Us</a></li>
-          <li><a href="/privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="/terms-and-conditions.html">Terms &amp; Conditions</a></li>
+          <li><a href="/contact-us">Contact Us</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
         </ul>
       </div>
     </div>
@@ -547,7 +620,7 @@ function generateCollegePage(c) {
 </html>`;
 }
 
-// 3. GENERATE ALL 100 PAGES
+// 3. GENERATE ALL PSEO PAGES (Remove old unmatched files if needed & write clean extensionless URLs to sitemap)
 let generatedCount = 0;
 const generatedUrls = [];
 
@@ -555,23 +628,36 @@ for (const college of allTargetColleges) {
   const htmlContent = generateCollegePage(college);
   const filePath = path.join(cutoffsDir, `${college.slug}.html`);
   fs.writeFileSync(filePath, htmlContent, 'utf8');
-  generatedUrls.push(`https://neetjeepredictor.in/cutoffs/${college.slug}.html`);
+  generatedUrls.push(`https://neetjeepredictor.in/cutoffs/${college.slug}`);
   generatedCount++;
 }
 
 console.log(`✅ Successfully generated ${generatedCount} programmatic cutoff pages in cutoffs/!`);
 
-// 4. UPDATE SITEMAP.XML WITH ALL NEW URLS (Idempotent)
-let sitemapContent = fs.readFileSync('public/sitemap.xml', 'utf8');
+// 4. REBUILD CLEAN EXTENSIONLESS SITEMAP.XML (Matches Cloudflare clean URLs 100%)
+const today = '2026-12-05';
+const coreUrls = [
+  { loc: 'https://neetjeepredictor.in/', freq: 'daily', prio: '1.0' },
+  { loc: 'https://neetjeepredictor.in/neet-marks-vs-rank-2026', freq: 'daily', prio: '0.95' },
+  { loc: 'https://neetjeepredictor.in/jee-main-marks-vs-percentile-2026', freq: 'daily', prio: '0.95' },
+  { loc: 'https://neetjeepredictor.in/aiims-mbbs-cutoff-2026', freq: 'daily', prio: '0.95' },
+  { loc: 'https://neetjeepredictor.in/contact-us', freq: 'monthly', prio: '0.50' },
+  { loc: 'https://neetjeepredictor.in/privacy-policy', freq: 'monthly', prio: '0.30' },
+  { loc: 'https://neetjeepredictor.in/terms-and-conditions', freq: 'monthly', prio: '0.30' }
+];
 
-const newUrls = generatedUrls.filter(url => !sitemapContent.includes(`<loc>${url}</loc>`));
-if (newUrls.length > 0) {
-  const sitemapUrlEntries = newUrls
-    .map(url => `  <url>\n    <loc>${url}</loc>\n    <lastmod>2026-11-28</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n  </url>`)
-    .join('\n');
+const allSitemapEntries = [
+  ...coreUrls.map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${u.freq}</changefreq>\n    <priority>${u.prio}</priority>\n  </url>`),
+  ...generatedUrls.map(url => `  <url>\n    <loc>${url}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n  </url>`)
+].join('\n');
 
-  sitemapContent = sitemapContent.replace('</urlset>', `${sitemapUrlEntries}\n</urlset>`);
-  fs.writeFileSync('public/sitemap.xml', sitemapContent, 'utf8');
-}
-console.log(`✅ Sitemap synced (${newUrls.length} newly added URLs).`);
+const cleanSitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${allSitemapEntries}
+</urlset>
+`;
+
+fs.writeFileSync('public/sitemap.xml', cleanSitemap, 'utf8');
+console.log(`✅ Rebuilt clean extensionless public/sitemap.xml with ${coreUrls.length + generatedUrls.length} URLs!`);
 
