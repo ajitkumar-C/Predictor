@@ -300,6 +300,10 @@ function generateCollegePage(c) {
   </script>
   <!-- End Google Tag Manager -->
 
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7464528880487039"
+     crossorigin="anonymous"></script>
+
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="alternate icon" type="image/png" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
@@ -734,6 +738,8 @@ function renderHubShell({ title, description, keywords, canonicalUrl, breadcrumb
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7464528880487039"
+     crossorigin="anonymous"></script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="alternate icon" type="image/png" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/favicon.svg">
