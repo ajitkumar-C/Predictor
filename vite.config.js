@@ -12,13 +12,21 @@ const inputs = {
   aiimsMbbsCutoff: resolve(__dirname, 'aiims-mbbs-cutoff-2026.html')
 };
 
-// Dynamically auto-register all generated pSEO cutoff pages
-const cutoffsDir = resolve(__dirname, 'cutoffs');
-if (fs.existsSync(cutoffsDir)) {
-  const cutoffFiles = fs.readdirSync(cutoffsDir).filter(f => f.endsWith('.html'));
-  for (const file of cutoffFiles) {
-    const key = 'cutoff_' + file.replace('.html', '').replace(/[^a-zA-Z0-9_]/g, '_');
-    inputs[key] = resolve(cutoffsDir, file);
+// Dynamically auto-register all generated pSEO, State Quota & Marks-to-College pages
+const pSeoFolders = [
+  { dir: 'cutoffs', prefix: 'cutoff_' },
+  { dir: 'state-quota', prefix: 'state_' },
+  { dir: 'marks-vs-rank', prefix: 'score_' }
+];
+
+for (const folder of pSeoFolders) {
+  const folderPath = resolve(__dirname, folder.dir);
+  if (fs.existsSync(folderPath)) {
+    const htmlFiles = fs.readdirSync(folderPath).filter(f => f.endsWith('.html'));
+    for (const file of htmlFiles) {
+      const key = folder.prefix + file.replace('.html', '').replace(/[^a-zA-Z0-9_]/g, '_');
+      inputs[key] = resolve(folderPath, file);
+    }
   }
 }
 
