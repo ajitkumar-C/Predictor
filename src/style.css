@@ -45,18 +45,29 @@
   box-sizing: border-box;
 }
 
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg-main);
   color: var(--text-primary);
   line-height: 1.6;
   min-height: 100vh;
+  max-width: 100%;
   position: relative;
   overflow-x: hidden;
   background-image: 
     radial-gradient(at 10% 10%, rgba(37, 99, 235, 0.04) 0px, transparent 40%),
     radial-gradient(at 90% 15%, rgba(124, 58, 237, 0.04) 0px, transparent 40%),
     radial-gradient(at 50% 85%, rgba(5, 150, 105, 0.03) 0px, transparent 50%);
+}
+
+main.main-content, .app-page, .article-container {
+  max-width: 100%;
+  min-width: 0;
 }
 
 h1, h2, h3, h4, .brand-name, .tab-title {
@@ -3325,7 +3336,11 @@ h1, h2, h3, h4, .brand-name, .tab-title {
     flex-shrink: 0;
   }
 
-  /* Directories */
+  /* Directories, Hubs, FAQs & Stats */
+  .stats-overview {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
   .dir-stats-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
@@ -3334,17 +3349,63 @@ h1, h2, h3, h4, .brand-name, .tab-title {
     grid-template-columns: 1fr;
     gap: 14px;
   }
+  .college-item-card {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+  .card-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 10px;
+  }
+  .card-actions-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
   .dir-filter-inputs {
     flex-direction: column;
     align-items: stretch;
   }
+  .hubs-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .hub-card {
+    padding: 18px 16px;
+    min-width: 0;
+  }
+  .popular-cutoffs-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+  .popular-cutoffs-grid a {
+    padding: 8px 9px !important;
+    font-size: 12px !important;
+    line-height: 1.3;
+  }
+  .seo-faq-section {
+    padding: 20px 14px;
+    margin-top: 24px;
+    margin-bottom: 30px;
+    border-radius: 16px;
+  }
+  .college-page-nav-bar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .breadcrumb-trail {
+    flex-wrap: wrap;
+    font-size: 12px;
+  }
 
   /* Modals */
   .modal-sheet {
-    width: 95vw !important;
-    max-width: 95vw !important;
+    width: 96vw !important;
+    max-width: 96vw !important;
+    max-height: 90vh;
+    overflow-y: auto;
     margin: 10px auto;
-    padding: 18px;
+    padding: 16px 14px;
   }
   .guide-grid {
     grid-template-columns: 1fr;
@@ -3368,10 +3429,10 @@ h1, h2, h3, h4, .brand-name, .tab-title {
 /* Extra small mobile screens (max-width: 480px) */
 @media (max-width: 480px) {
   .compact-tabs {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
   .brand-name {
-    font-size: 17px;
+    font-size: 16.5px;
   }
   .brand-tagline {
     display: none;
@@ -7601,13 +7662,27 @@ h1, h2, h3, h4, .brand-name, .tab-title {
     padding-bottom: 4px;
   }
 
-  .mcq-chapters-grid {
+  .mcq-chapters-grid,
+  .mcq-test-series-grid {
     grid-template-columns: 1fr !important;
     gap: 14px;
   }
 
-  .mcq-chap-card {
-    padding: 16px;
+  .mcq-chap-card,
+  .mcq-test-card {
+    padding: 16px 14px;
+  }
+
+  .mcq-series-header-card,
+  .mcq-player-header,
+  .mcq-section-switcher-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .mcq-results-actions {
+    flex-direction: column;
   }
 
   .chap-actions-row {
@@ -7667,6 +7742,11 @@ h1, h2, h3, h4, .brand-name, .tab-title {
 }
 
 @media (max-width: 480px) {
+  .test-specs-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
   .chap-actions-row {
     flex-direction: column;
     gap: 8px;
